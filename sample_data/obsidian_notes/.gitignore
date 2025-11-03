@@ -1,0 +1,7 @@
+# Ignore all files in this directory for privacy
+*
+
+# But include the sample file and this gitignore
+!.gitignore
+!1on1 - SAMPLE.md
+!README.md

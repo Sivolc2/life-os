@@ -1,69 +1,222 @@
+/**
+ * LifeOS - HyperTech Theme Base Styles
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  /* HyperTech Color Palette */
+  --color-void-black: #000000;
+  --color-deep-navy: #0a0e27;
+  --color-tech-dark: #0d1b2a;
+  --color-cyber-blue: #00f0ff;
+  --color-neon-pink: #ff006e;
+  --color-acid-green: #00ff41;
+  --color-electric-purple: #7209b7;
+  --color-holo-cyan: #00d9ff;
+  --color-plasma-magenta: #ff0080;
+  --color-grid-blue: #0080ff;
+
+  /* HyperTech Gradients */
+  --gradient-cyber: linear-gradient(135deg, #00f0ff 0%, #7209b7 50%, #ff006e 100%);
+  --gradient-neon: linear-gradient(135deg, #ff006e 0%, #00f0ff 100%);
+  --gradient-holo: linear-gradient(135deg, #00ff41 0%, #00f0ff 50%, #7209b7 100%);
+  --gradient-plasma: linear-gradient(135deg, #ff0080 0%, #7209b7 100%);
+
+  /* Typography */
+  font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
   font-weight: 400;
-  
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-  
+
+  color-scheme: dark;
+  color: var(--color-cyber-blue);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--color-void-black);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Blueprint Grid Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  animation: grid-scroll 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scan Lines Effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 240, 255, 0.03) 0px,
+    transparent 1px,
+    transparent 2px,
+    rgba(0, 240, 255, 0.03) 3px
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: scan 8s linear infinite;
+}
+
+@keyframes grid-scroll {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
 }
 
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.8),
+               0 0 40px rgba(0, 240, 255, 0.4);
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
+  border-radius: 4px;
+  border: 2px solid var(--color-cyber-blue);
   padding: 0.6em 1.2em;
   font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  font-weight: 600;
+  font-family: 'Orbitron', sans-serif;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--color-cyber-blue);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3),
+              inset 0 0 20px rgba(0, 240, 255, 0.05);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 button:hover {
-  border-color: #646cff;
+  transform: translateY(-2px);
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.6),
+              inset 0 0 30px rgba(0, 240, 255, 0.1);
+  border-color: var(--color-acid-green);
+  color: var(--color-acid-green);
 }
 
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 2px solid var(--color-aurora-pink);
+  outline-offset: 2px;
 }
 
 .card {
   padding: 2em;
+  background: rgba(13, 27, 42, 0.8);
+  border-radius: 4px;
+  border: 2px solid var(--color-cyber-blue);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.3),
+              inset 0 0 30px rgba(0, 240, 255, 0.05);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* HyperTech Glow Effects */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 1),
+               0 0 20px rgba(0, 240, 255, 0.8),
+               0 0 40px rgba(0, 240, 255, 0.4);
+}
+
+.glow-border {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6),
+              0 0 40px rgba(255, 0, 110, 0.3),
+              inset 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+/* Holographic Effect */
+.holo-effect {
+  background: linear-gradient(
+    45deg,
+    rgba(0, 240, 255, 0.1),
+    rgba(255, 0, 110, 0.1),
+    rgba(0, 255, 65, 0.1),
+    rgba(114, 9, 183, 0.1)
+  );
+  background-size: 400% 400%;
+  animation: holo-shift 3s ease infinite;
+}
+
+@keyframes holo-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-tech-dark);
+  border-left: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-cyber);
+  border-radius: 0;
+  border-left: 2px solid var(--color-cyber-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-neon);
 } 

@@ -13,16 +13,24 @@ FRONTEND_ENV_FILE="${FRONTEND_ENV_DIR}/.env"
 # Create backend .env file with default environment variables
 if [ ! -f "$BACKEND_ENV_FILE" ]; then
     echo "Creating ${BACKEND_ENV_FILE} with default environment variables..."
-    
+
     cat > "$BACKEND_ENV_FILE" << EOF
+# OpenRouter API Configuration (Required for AI features)
+# Get your API key from: https://openrouter.ai/
+OPENROUTER_API_KEY=your_openrouter_api_key_here
+OPENROUTER_MODEL=anthropic/claude-3.5-sonnet
+
 # Database configuration
-DATABASE_URL=sqlite:///./app.db
+DATABASE_URL=sqlite:///app_default.db
 
 # API settings
 PORT=8000
 LOG_LEVEL=info
+
+# Note: Replace 'your_openrouter_api_key_here' with your actual API key
+# The backend will start without it, but AI enrichment features won't work
 EOF
-    
+
     echo "${BACKEND_ENV_FILE} created."
 else
     echo "${BACKEND_ENV_FILE} already exists. Skipping."
@@ -31,12 +39,16 @@ fi
 # Create frontend .env file with default environment variables
 if [ ! -f "$FRONTEND_ENV_FILE" ]; then
     echo "Creating ${FRONTEND_ENV_FILE} with default environment variables..."
-    
+
     cat > "$FRONTEND_ENV_FILE" << EOF
-# API URL (for direct API calls, not via proxy)
-VITE_API_URL=http://localhost:8000
+# API URL - Points to the social graph API endpoint
+VITE_API_URL=http://localhost:8000/api/social-graph
+
+# App Configuration
+VITE_APP_TITLE=LifeOS - Personal Social Graph
+VITE_PUBLIC_PATH=/
 EOF
-    
+
     echo "${FRONTEND_ENV_FILE} created."
 else
     echo "${FRONTEND_ENV_FILE} already exists. Skipping."

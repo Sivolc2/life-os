@@ -3,4 +3,14 @@ uvicorn[standard]
 sqlalchemy
 pydantic
 python-dotenv
-psycopg2-binary # Keep if you plan to support PostgreSQL, otherwise remove for pure SQLite 
+psycopg2-binary # Keep if you plan to support PostgreSQL, otherwise remove for pure SQLite
+python-multipart  # For file upload support
+
+# AI and NLP dependencies
+openai  # For OpenRouter API (Claude and other models)
+spacy  # For NLP entity extraction
+transformers  # For advanced NER models (optional)
+torch  # Required for transformers
+
+# Additional utilities
+httpx  # For async HTTP requests 

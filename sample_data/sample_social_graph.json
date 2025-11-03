@@ -1,0 +1,259 @@
+{
+  "version": "1.0",
+  "exported_at": "2024-11-02T18:00:00.000Z",
+  "stats": {
+    "total_people": 5,
+    "total_interactions": 8,
+    "total_relationships": 4
+  },
+  "people": [
+    {
+      "id": 1,
+      "name": "Jane Smith",
+      "relationship_to_user": "Professional colleague",
+      "professional_background": "Product Manager at TechCorp (Series C, ~200 employees). Managing a team of 5 PMs.",
+      "key_information": "Leading AI-powered features for Q1 2025. Working on improving user onboarding (40% → 20% drop-off target). Recently hired 2 associate PMs from Stanford and MIT.",
+      "goals": "VP of Product role within 18 months. Improving public speaking (talk at ProductCon). Learning more about AI/ML.",
+      "interests": "AI product strategy, gamification, cross-functional collaboration",
+      "email": null,
+      "phone": null,
+      "profile_data": {
+        "company": "TechCorp",
+        "industry": "B2B SaaS",
+        "team_size": 5
+      },
+      "created_at": "2024-10-15T10:30:00.000Z",
+      "updated_at": "2024-10-15T10:30:00.000Z",
+      "last_interaction_at": "2024-10-15T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Alex Chen",
+      "relationship_to_user": "Friend and collaborator",
+      "professional_background": "Software engineer at DataFlow, specializing in distributed systems and data pipelines.",
+      "key_information": "Working on real-time analytics platform. Has experience with Kafka, Spark, and Kubernetes.",
+      "goals": "Transition to technical leadership role. Start open-source project.",
+      "interests": "Distributed systems, open source, rock climbing",
+      "email": "alex@dataflow.io",
+      "phone": null,
+      "profile_data": {
+        "company": "DataFlow",
+        "github": "alexchen"
+      },
+      "created_at": "2024-09-20T14:00:00.000Z",
+      "updated_at": "2024-10-01T16:20:00.000Z",
+      "last_interaction_at": "2024-10-01T16:20:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Maria Rodriguez",
+      "relationship_to_user": "Mentor",
+      "professional_background": "VP of Engineering at InnovateLabs. 15+ years experience building and scaling engineering teams.",
+      "key_information": "Led engineering at 3 successful startups. Expert in building high-performing teams and engineering culture.",
+      "goals": "Writing a book on engineering leadership. Advising early-stage startups.",
+      "interests": "Engineering leadership, mentorship, organizational design",
+      "email": "maria@innovatelabs.com",
+      "phone": null,
+      "profile_data": {
+        "company": "InnovateLabs",
+        "linkedin": "maria-rodriguez"
+      },
+      "created_at": "2024-08-10T09:00:00.000Z",
+      "updated_at": "2024-10-10T11:30:00.000Z",
+      "last_interaction_at": "2024-10-10T11:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "David Park",
+      "relationship_to_user": "Former colleague",
+      "professional_background": "Senior Product Designer at DesignCo. Previously at Google for 5 years.",
+      "key_information": "Specializes in design systems and accessibility. Strong advocate for inclusive design.",
+      "goals": "Launch design education platform. Speak at design conferences.",
+      "interests": "Design systems, accessibility, design education",
+      "email": null,
+      "phone": null,
+      "profile_data": {
+        "company": "DesignCo",
+        "dribbble": "davidpark"
+      },
+      "created_at": "2024-07-15T13:00:00.000Z",
+      "updated_at": "2024-09-25T15:45:00.000Z",
+      "last_interaction_at": "2024-09-25T15:45:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "Sarah Johnson",
+      "relationship_to_user": "Business contact",
+      "professional_background": "Co-founder and CEO of StartupXYZ. Previously VP Sales at enterprise SaaS company.",
+      "key_information": "Building AI-powered sales automation platform. Just closed Series A ($10M).",
+      "goals": "Scale to $10M ARR. Build world-class sales team.",
+      "interests": "Sales automation, AI, entrepreneurship",
+      "email": "sarah@startupxyz.com",
+      "phone": null,
+      "profile_data": {
+        "company": "StartupXYZ",
+        "funding_stage": "Series A",
+        "funding_amount": "$10M"
+      },
+      "created_at": "2024-09-01T10:00:00.000Z",
+      "updated_at": "2024-10-05T14:20:00.000Z",
+      "last_interaction_at": "2024-10-05T14:20:00.000Z"
+    }
+  ],
+  "interactions": [
+    {
+      "id": 1,
+      "person_id": 1,
+      "source_type": "meeting",
+      "source_id": "1on1-jane-smith-2024-10-15",
+      "content": "Discussed new AI-powered features launching Q1 2025. Jane mentioned that their team is focusing on improving the user onboarding experience - they're seeing 40% drop-off in the first week and want to reduce to 20%. Exploring gamification elements to increase engagement.",
+      "context": "Quarterly sync to discuss product roadmap and team priorities",
+      "sentiment": "positive",
+      "topics": ["AI features", "user onboarding", "gamification"],
+      "action_items": ["Follow up on AI feature requirements", "Share onboarding best practices"],
+      "interaction_date": "2024-10-15T10:30:00.000Z",
+      "created_at": "2024-10-15T10:35:00.000Z",
+      "updated_at": "2024-10-15T10:35:00.000Z"
+    },
+    {
+      "id": 2,
+      "person_id": 1,
+      "source_type": "meeting",
+      "source_id": "1on1-jane-smith-2024-10-15",
+      "content": "Jane is managing a team of 5 PMs now, up from 3 last quarter. Hired two new associate PMs from Stanford and MIT. Working on improving cross-functional collaboration with engineering. Mentioned some tension between design and eng teams around feature prioritization.",
+      "context": "Team dynamics discussion",
+      "sentiment": "neutral",
+      "topics": ["team management", "hiring", "cross-functional collaboration"],
+      "action_items": null,
+      "interaction_date": "2024-10-15T10:30:00.000Z",
+      "created_at": "2024-10-15T10:36:00.000Z",
+      "updated_at": "2024-10-15T10:36:00.000Z"
+    },
+    {
+      "id": 3,
+      "person_id": 2,
+      "source_type": "coffee_chat",
+      "source_id": "alex-chen-2024-10-01",
+      "content": "Alex is building a real-time analytics platform at DataFlow. They're using Kafka for streaming, Spark for processing, and running everything on Kubernetes. Really excited about the technical challenges.",
+      "context": "Casual coffee chat about current projects",
+      "sentiment": "positive",
+      "topics": ["distributed systems", "Kafka", "Spark", "Kubernetes"],
+      "action_items": ["Review Alex's architecture doc"],
+      "interaction_date": "2024-10-01T16:20:00.000Z",
+      "created_at": "2024-10-01T16:25:00.000Z",
+      "updated_at": "2024-10-01T16:25:00.000Z"
+    },
+    {
+      "id": 4,
+      "person_id": 2,
+      "source_type": "message",
+      "source_id": "slack-alex-2024-09-20",
+      "content": "Alex mentioned wanting to transition into a technical leadership role and is thinking about starting an open-source project to build visibility in the community.",
+      "context": "Discussion about career goals",
+      "sentiment": "positive",
+      "topics": ["career development", "open source", "technical leadership"],
+      "action_items": ["Introduce Alex to engineering managers"],
+      "interaction_date": "2024-09-20T14:00:00.000Z",
+      "created_at": "2024-09-20T14:05:00.000Z",
+      "updated_at": "2024-09-20T14:05:00.000Z"
+    },
+    {
+      "id": 5,
+      "person_id": 3,
+      "source_type": "mentorship_session",
+      "source_id": "maria-rodriguez-2024-10-10",
+      "content": "Maria shared advice on building high-performing engineering teams. She emphasized the importance of clear communication, psychological safety, and setting strong engineering standards. Mentioned she's working on a book about engineering leadership.",
+      "context": "Monthly mentorship session",
+      "sentiment": "positive",
+      "topics": ["engineering leadership", "team building", "book writing"],
+      "action_items": ["Implement team feedback process", "Read draft chapter"],
+      "interaction_date": "2024-10-10T11:30:00.000Z",
+      "created_at": "2024-10-10T11:35:00.000Z",
+      "updated_at": "2024-10-10T11:35:00.000Z"
+    },
+    {
+      "id": 6,
+      "person_id": 4,
+      "source_type": "meeting",
+      "source_id": "david-park-2024-09-25",
+      "content": "David is leading a design system overhaul at DesignCo. He's particularly focused on accessibility and inclusive design. Mentioned he wants to launch a design education platform to teach these principles.",
+      "context": "Catch-up meeting with former colleague",
+      "sentiment": "positive",
+      "topics": ["design systems", "accessibility", "design education"],
+      "action_items": ["Review design system documentation"],
+      "interaction_date": "2024-09-25T15:45:00.000Z",
+      "created_at": "2024-09-25T15:50:00.000Z",
+      "updated_at": "2024-09-25T15:50:00.000Z"
+    },
+    {
+      "id": 7,
+      "person_id": 5,
+      "source_type": "meeting",
+      "source_id": "sarah-johnson-2024-10-05",
+      "content": "Sarah just closed a $10M Series A for StartupXYZ. They're building an AI-powered sales automation platform. Main focus now is scaling to $10M ARR and building out the sales team.",
+      "context": "Business development meeting",
+      "sentiment": "positive",
+      "topics": ["fundraising", "sales automation", "AI", "scaling"],
+      "action_items": ["Introduce Sarah to potential customers"],
+      "interaction_date": "2024-10-05T14:20:00.000Z",
+      "created_at": "2024-10-05T14:25:00.000Z",
+      "updated_at": "2024-10-05T14:25:00.000Z"
+    },
+    {
+      "id": 8,
+      "person_id": 5,
+      "source_type": "email",
+      "source_id": "sarah-johnson-followup-2024-10-06",
+      "content": "Sarah followed up asking if I know any good VP Sales candidates. They're looking for someone with enterprise SaaS experience who can build the sales org from scratch.",
+      "context": "Follow-up on Series A announcement",
+      "sentiment": "neutral",
+      "topics": ["hiring", "VP Sales", "enterprise SaaS"],
+      "action_items": ["Send VP Sales recommendations"],
+      "interaction_date": "2024-10-06T09:00:00.000Z",
+      "created_at": "2024-10-06T09:05:00.000Z",
+      "updated_at": "2024-10-06T09:05:00.000Z"
+    }
+  ],
+  "relationships": [
+    {
+      "id": 1,
+      "person_id": 2,
+      "related_person_id": 4,
+      "relationship_type": "friend_of",
+      "description": "Alex and David worked together at a previous company and remain close friends",
+      "strength": 8,
+      "created_at": "2024-09-20T14:10:00.000Z",
+      "updated_at": "2024-09-20T14:10:00.000Z"
+    },
+    {
+      "id": 2,
+      "person_id": 3,
+      "related_person_id": 1,
+      "relationship_type": "mentor_to",
+      "description": "Maria is mentoring Jane on product leadership",
+      "strength": 7,
+      "created_at": "2024-10-10T11:40:00.000Z",
+      "updated_at": "2024-10-10T11:40:00.000Z"
+    },
+    {
+      "id": 3,
+      "person_id": 4,
+      "related_person_id": 1,
+      "relationship_type": "collaborates_with",
+      "description": "David and Jane collaborate on product design initiatives",
+      "strength": 6,
+      "created_at": "2024-09-25T16:00:00.000Z",
+      "updated_at": "2024-09-25T16:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "person_id": 5,
+      "related_person_id": 3,
+      "relationship_type": "seeks_advice_from",
+      "description": "Sarah occasionally seeks Maria's advice on building engineering teams",
+      "strength": 5,
+      "created_at": "2024-10-05T14:30:00.000Z",
+      "updated_at": "2024-10-05T14:30:00.000Z"
+    }
+  ]
+}

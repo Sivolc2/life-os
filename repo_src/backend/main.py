@@ -32,12 +32,38 @@ else:
 from repo_src.backend.database.setup import init_db
 from repo_src.backend.database import models, connection # For example endpoints
 from repo_src.backend.functions.items import router as items_router # Import the items router
+from repo_src.backend.functions.social_graph import router as social_graph_router # Import the comprehensive social graph router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: Initialize database
     print("Application startup: Initializing database...")
     init_db() # Initialize database and create tables
+
+    # Auto-load state from file if it exists and database is empty
+    from repo_src.backend.services.state_manager import get_state_manager
+    from repo_src.backend.database.connection import get_db
+
+    state_manager = get_state_manager()
+    if state_manager.state_exists():
+        print(f"State file found at: {state_manager.get_state_file_path()}")
+
+        # Check if database is empty
+        db = next(get_db())
+        try:
+            person_count = db.query(models.Person).count()
+
+            if person_count == 0:
+                print("Database is empty. Auto-loading state from file...")
+                stats = state_manager.import_state(db, clear_existing=False)
+                print(f"State auto-loaded: {stats}")
+            else:
+                print(f"Database already contains {person_count} people. Skipping auto-load.")
+        finally:
+            db.close()
+    else:
+        print("No state file found. Starting with empty database.")
+
     print("Application startup complete.")
     yield
     # Shutdown: Clean up resources if needed
@@ -45,7 +71,7 @@ async def lifespan(app: FastAPI):
     # Any cleanup code would go here
     print("Application shutdown complete.")
 
-app = FastAPI(title="AI-Friendly Repository Backend", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="LifeOS Social Graph API", version="1.0.0", lifespan=lifespan)
 
 # Configure CORS middleware
 app.add_middleware(
@@ -56,8 +82,9 @@ app.add_middleware(
     allow_headers=["*"],  # Allow all headers
 )
 
-# Include the items router
+# Include all routers
 app.include_router(items_router)
+app.include_router(social_graph_router)
 
 @app.get("/")
 async def read_root():
